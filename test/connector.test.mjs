@@ -1,0 +1,80 @@
+// The package in connector/ meets the platform's rules, and the rules catch what they are for.
+
+import assert from 'node:assert/strict'
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { test } from 'node:test'
+import { filesOf, frontMatter, problemsOf, TOOLS } from '../scripts/connector-rules.mjs'
+
+const connector = resolve(import.meta.dirname, '..', 'connector')
+
+/** The problems of a copy of the package after `change` edited it. */
+function problemsAfter(change) {
+  const dir = mkdtempSync(join(tmpdir(), 'connector-'))
+  try {
+    cpSync(connector, dir, { recursive: true })
+    change({
+      dir,
+      json: (file, edit) => {
+        const path = join(dir, file)
+        const v = JSON.parse(readFileSync(path, 'utf8'))
+        edit(v)
+        writeFileSync(path, JSON.stringify(v, null, 2))
+      },
+      text: (file, edit) => writeFileSync(join(dir, file), edit(readFileSync(join(dir, file), 'utf8'))),
+    })
+    return problemsOf(dir)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+}
+
+test('the package has no problems', () => {
+  assert.deepEqual(problemsOf(connector), [])
+})
+
+test('the package holds only the files of a connector', () => {
+  assert.deepEqual(filesOf(connector), ['connector-meta.json', 'icon.svg', 'mcp.json', 'skills/saveslot/SKILL.md'])
+})
+
+test('the skill is named as its directory and has a section for every tool', () => {
+  const text = readFileSync(join(connector, 'skills/saveslot/SKILL.md'), 'utf8')
+  assert.equal(frontMatter(text).name, 'saveslot')
+  for (const tool of TOOLS) assert.ok(text.includes(`### ${tool} `), tool)
+})
+
+test('the skill does not push the model to call it', () => {
+  // Say when the connector fits, and leave the choice to the model: none of the words that press
+  // it to call, and no word about other tools.
+  const text = readFileSync(join(connector, 'skills/saveslot/SKILL.md'), 'utf8')
+  for (const word of ['必须', '务必', '总是', '始终', '优先使用', '每次回答前', 'always', 'must', 'prefer']) {
+    assert.ok(!text.toLowerCase().includes(word), word)
+  }
+})
+
+const cases = [
+  ['a source that is not kebab-case', (c) => c.json('connector-meta.json', (m) => (m.source = 'Save_Slot')), /source is not kebab-case/],
+  ['a description that is too long', (c) => c.json('connector-meta.json', (m) => (m.description_zh = '长'.repeat(101))), /description_zh is 101 characters/],
+  ['one example only', (c) => c.json('connector-meta.json', (m) => (m.examples_en = ['one'])), /examples_en has 1 examples/],
+  ['no minimum version', (c) => c.json('connector-meta.json', (m) => delete m.minWorkbuddyVersion), /minWorkbuddyVersion is required/],
+  ['a minimum version before server_auth', (c) => c.json('connector-meta.json', (m) => (m.minWorkbuddyVersion = '4.23.0')), /before 4\.24\.0/],
+  ['a client ID in server_auth', (c) => c.json('connector-meta.json', (m) => (m.server_auth.data.mcp_oauth.client_id = 'x')), /client_id is not a field the developer fills in/],
+  ['a scope the server does not have', (c) => c.json('connector-meta.json', (m) => (m.server_auth.data.mcp_oauth.scopes = 'saveslot.read offline_access')), /scopes is not/],
+  ['a resource address that is not https', (c) => c.json('connector-meta.json', (m) => (m.server_auth.data.mcp_oauth.server_url = 'http://api.saveslot.ai/mcp')), /server_url is not an https URL/],
+  ['two servers', (c) => c.json('mcp.json', (m) => (m.mcpServers.other = { type: 'sse', url: 'https://example.com/sse' })), /exactly one is taken/],
+  ['a server key that is not the source', (c) => c.json('mcp.json', (m) => (m.mcpServers = { other: m.mcpServers.saveslot })), /is not the connector's source/],
+  ['an address that differs from the resource', (c) => c.json('mcp.json', (m) => (m.mcpServers.saveslot.url = 'https://api.saveslot.ai/other')), /differs from server_auth's server_url/],
+  ['a token in the headers', (c) => c.json('mcp.json', (m) => (m.mcpServers.saveslot.headers = { Authorization: 'Bearer abcdefghijklmnopqrstuvwxyz012345' })), /holds what looks like a credential/],
+  ['no icon', (c) => rmSync(join(c.dir, 'icon.svg')), /icon: 0 of/],
+  ['a skill without front matter', (c) => c.text('skills/saveslot/SKILL.md', (t) => t.replace(/^---\n[\s\S]*?\n---\n/, '')), /no YAML front matter/],
+  ['a skill missing a tool', (c) => c.text('skills/saveslot/SKILL.md', (t) => t.replace('### saveslot_sql ', '### sql ')), /no section for the tool saveslot_sql/],
+  ['a file that does not belong', (c) => writeFileSync(join(c.dir, 'notes.txt'), 'x'), /notes\.txt: not a file of a connector package/],
+]
+
+for (const [name, change, expected] of cases) {
+  test(`refused: ${name}`, () => {
+    const problems = problemsAfter(change)
+    assert.ok(problems.some((p) => expected.test(p)), `expected ${expected} among:\n${problems.join('\n')}`)
+  })
+}

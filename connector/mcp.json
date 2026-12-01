@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "saveslot": {
+      "type": "streamableHttp",
+      "url": "https://api.saveslot.ai/mcp",
+      "timeout": 30000
+    }
+  }
+}

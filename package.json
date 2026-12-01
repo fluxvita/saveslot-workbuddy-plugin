@@ -1,0 +1,30 @@
+{
+  "name": "saveslot-workbuddy-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The SaveSlot connector for WorkBuddy: the user's long-term record of spending, workouts, budgets, progress and anything else they track, shared by every agent they use.",
+  "homepage": "https://github.com/fluxvita/saveslot-workbuddy-plugin#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fluxvita/saveslot-workbuddy-plugin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fluxvita/saveslot-workbuddy-plugin/issues",
+    "email": "support@saveslot.ai"
+  },
+  "license": "Apache-2.0",
+  "author": "FluxVita",
+  "type": "module",
+  "engines": {
+    "node": ">=24.22.1"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "check:connector": "node scripts/check-connector.mjs",
+    "check:live": "node scripts/check-live.mjs",
+    "pack": "node scripts/pack.mjs",
+    "title": "node scripts/check-title.mjs",
+    "dco": "node scripts/check-dco.mjs",
+    "check": "npm test && npm run check:connector && npm run pack"
+  }
+}
