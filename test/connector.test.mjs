@@ -63,6 +63,19 @@ test('the skill revokes only named records and writes nothing for a bulk delete'
   assert.match(text, /不展示内部编号/)
 })
 
+test('the skill keeps the rules the cross-platform runs showed are needed', () => {
+  // Each line answers a failure seen in a host: no offer to clear records one by one, no internal
+  // identifiers in replies, case-exact filters checked, totals from SQL, dates from the server,
+  // and the answer in the reply rather than only in the reasoning.
+  const text = readFileSync(join(connector, 'skills/saveslot/SKILL.md'), 'utf8')
+  assert.match(text, /也不提议逐条或分批撤销/)
+  assert.match(text, /`r_…` 这类记录 ID、`#12` 这类写入编号、`ver`、`sv`/)
+  assert.match(text, /文本值区分大小写/)
+  assert.match(text, /报它返回的数字，不自己把行加一遍/)
+  assert.match(text, /SELECT saveslot_today\(\)/)
+  assert.match(text, /答案写在回复正文里/)
+})
+
 const cases = [
   ['a source that is not kebab-case', (c) => c.json('connector-meta.json', (m) => (m.source = 'Save_Slot')), /source is not kebab-case/],
   ['a description that is too long', (c) => c.json('connector-meta.json', (m) => (m.description_zh = '长'.repeat(101))), /description_zh is 101 characters/],
