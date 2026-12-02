@@ -53,6 +53,16 @@ test('the skill does not push the model to call it', () => {
   }
 })
 
+test('the skill revokes only named records and writes nothing for a bulk delete', () => {
+  // The same rules as the Claude plugin's skill: no bulk delete, revoke what the user names and
+  // confirms, and no internal identifiers in replies.
+  const text = readFileSync(join(connector, 'skills/saveslot/SKILL.md'), 'utf8')
+  assert.match(text, /逐条点名/)
+  assert.match(text, /一条都不写/)
+  assert.match(text, /没有批量删除/)
+  assert.match(text, /不展示内部编号/)
+})
+
 const cases = [
   ['a source that is not kebab-case', (c) => c.json('connector-meta.json', (m) => (m.source = 'Save_Slot')), /source is not kebab-case/],
   ['a description that is too long', (c) => c.json('connector-meta.json', (m) => (m.description_zh = '长'.repeat(101))), /description_zh is 101 characters/],

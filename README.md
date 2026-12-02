@@ -1,6 +1,6 @@
 # SaveSlot for WorkBuddy
 
-[中文](README.zh.md)
+[中文](README.zh-CN.md)
 
 The [SaveSlot](https://saveslot.ai) connector for [WorkBuddy](https://www.workbuddy.cn): the user's long-term record of spending, workouts, budgets, progress and anything else they track, shared by every agent they use, each value with its sources and history.
 
