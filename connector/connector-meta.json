@@ -8,7 +8,7 @@
   "source": "saveslot",
   "type": "mcp",
   "auth_mode": "server-side",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "examples_zh": [
     "我这个月吃饭一共花了多少钱？",
     "午饭 38 块，记一下",
