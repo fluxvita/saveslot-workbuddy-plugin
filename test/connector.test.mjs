@@ -61,6 +61,8 @@ test('the skill revokes only named records and writes nothing for a bulk delete'
   assert.match(text, /一条都不写/)
   assert.match(text, /没有批量删除/)
   assert.match(text, /不展示内部编号/)
+  assert.match(text, /不用先问，直接写入/)
+  assert.match(text, /只有用户在那里明确要求时才用 SaveSlot/)
 })
 
 test('the skill keeps the rules the cross-platform runs showed are needed', () => {
