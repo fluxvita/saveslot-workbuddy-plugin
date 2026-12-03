@@ -88,7 +88,7 @@ test('the publisher is the Chinese company everywhere it is named', () => {
   for (const file of ['LICENSE', 'README.md', 'README.zh-CN.md', 'connector/skills/saveslot/SKILL.md']) {
     const text = readFileSync(join(root, file), 'utf8')
     assert.match(text, new RegExp(cn), file)
-    assert.doesNotMatch(text, /FluxVita|Fluxvita Corporation/, file)
+    assert.doesNotMatch(text, /FluxVita|[Ff]luxvita\s+[Cc]orp/, file)
   }
 })
 
