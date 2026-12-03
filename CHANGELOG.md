@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+
+- Two more skills, from the Claude plugin's and written in Chinese like the `saveslot` skill: `start-tracking` sets up a new kind of record (it looks for a table that already fits, drafts the fewest tables and fields in the user's words, creates them only once the user agrees, and records what they already said), and `progress-review` builds a review or a plan on the user's records (the period from their words, figures from `saveslot_sql` compared with the period before and their own budgets or targets, the days the records do not cover, and one to three suggestions tied to the numbers; it only reads).
+- The READMEs say what the connector is for in one line, give example prompts, say what account is needed, and link the Chinese privacy policy (https://saveslot.ai/cn/privacy/), the Chinese terms (https://saveslot.ai/cn/terms/) and support, as the connector is for users in mainland China.
+
 ## 0.2.1
 
 - The publisher is 北京维塔流动科技有限公司, which runs SaveSlot in mainland China, in package.json, the skill's author, the READMEs and the license: products for users in China are published by the Chinese company.

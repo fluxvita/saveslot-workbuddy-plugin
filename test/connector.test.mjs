@@ -35,7 +35,7 @@ test('the package has no problems', () => {
 })
 
 test('the package holds only the files of a connector', () => {
-  assert.deepEqual(filesOf(connector), ['connector-meta.json', 'icon.svg', 'mcp.json', 'skills/saveslot/SKILL.md'])
+  assert.deepEqual(filesOf(connector), ['connector-meta.json', 'icon.svg', 'mcp.json', 'skills/progress-review/SKILL.md', 'skills/saveslot/SKILL.md', 'skills/start-tracking/SKILL.md'])
 })
 
 test('the skill is named as its directory and has a section for every tool', () => {
@@ -44,10 +44,10 @@ test('the skill is named as its directory and has a section for every tool', () 
   for (const tool of TOOLS) assert.ok(text.includes(`### ${tool} `), tool)
 })
 
-test('the skill does not push the model to call it', () => {
+test('the skills do not push the model to call them', () => {
   // Say when the connector fits, and leave the choice to the model: none of the words that press
   // it to call, and no word about other tools.
-  const text = readFileSync(join(connector, 'skills/saveslot/SKILL.md'), 'utf8')
+  const text = ['saveslot', 'start-tracking', 'progress-review'].map((s) => readFileSync(join(connector, `skills/${s}/SKILL.md`), 'utf8')).join('\n')
   for (const word of ['必须', '务必', '总是', '始终', '优先使用', '每次回答前', 'always', 'must', 'prefer']) {
     assert.ok(!text.toLowerCase().includes(word), word)
   }
@@ -82,11 +82,38 @@ test('the publisher is the Chinese company everywhere it is named', () => {
   const cn = '北京维塔流动科技有限公司'
   const root = resolve(import.meta.dirname, '..')
   assert.equal(JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).author, cn)
-  assert.equal(frontMatter(readFileSync(join(connector, 'skills/saveslot/SKILL.md'), 'utf8')).author, cn)
+  for (const skill of ['saveslot', 'start-tracking', 'progress-review']) {
+    assert.equal(frontMatter(readFileSync(join(connector, `skills/${skill}/SKILL.md`), 'utf8')).author, cn, skill)
+  }
   for (const file of ['LICENSE', 'README.md', 'README.zh-CN.md', 'connector/skills/saveslot/SKILL.md']) {
     const text = readFileSync(join(root, file), 'utf8')
     assert.match(text, new RegExp(cn), file)
     assert.doesNotMatch(text, /FluxVita|Fluxvita Corporation/, file)
+  }
+})
+
+test('start-tracking creates a slot only once the user agrees, and records what they already said', () => {
+  const text = readFileSync(join(connector, 'skills/start-tracking/SKILL.md'), 'utf8')
+  assert.equal(frontMatter(text).name, 'start-tracking')
+  assert.match(text, /用户同意后才创建/)
+  assert.match(text, /已有的表放得下，就说是哪张表/)
+  assert.match(text, /slot 建好后记进去，并用一句话说明记了什么/)
+})
+
+test('progress-review only reads, takes its figures from SQL and says what the records do not cover', () => {
+  const text = readFileSync(join(connector, 'skills/progress-review/SKILL.md'), 'utf8')
+  assert.equal(frontMatter(text).name, 'progress-review')
+  assert.match(text, /只读不写/)
+  assert.match(text, /报它返回的数字，不自己把行加一遍/)
+  assert.match(text, /saveslot_today\(\)/)
+  assert.match(text, /没记录不等于零/)
+})
+
+test('the READMEs link the Chinese privacy policy and terms, and support', () => {
+  for (const file of ['README.md', 'README.zh-CN.md']) {
+    const text = readFileSync(join(resolve(import.meta.dirname, '..'), file), 'utf8')
+    for (const s of ['https://saveslot.ai/cn/privacy/', 'https://saveslot.ai/cn/terms/', 'support@saveslot.ai']) assert.ok(text.includes(s), `${file}: ${s}`)
+    assert.doesNotMatch(text, /saveslot\.ai\/privacy\b|saveslot\.ai\/terms\b/, file)
   }
 })
 
