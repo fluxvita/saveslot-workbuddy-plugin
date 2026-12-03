@@ -4,7 +4,7 @@
 
 The [SaveSlot](https://saveslot.ai) connector for [WorkBuddy](https://www.workbuddy.cn): the user's long-term record of spending, workouts, budgets, progress and anything else they track, shared by every agent they use, each value with its sources and history.
 
-This repository holds the connector package that is submitted to the WorkBuddy open platform, and the checks that keep it within the platform's rules. The connector is made by FluxVita, which runs SaveSlot. It is not made or endorsed by Tencent.
+This repository holds the connector package that is submitted to the WorkBuddy open platform, and the checks that keep it within the platform's rules. The connector is published by 北京维塔流动科技有限公司, which runs SaveSlot in mainland China. It is not made or endorsed by Tencent.
 
 ## What the connector does
 

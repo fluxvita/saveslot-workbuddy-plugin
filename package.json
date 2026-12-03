@@ -1,6 +1,6 @@
 {
   "name": "saveslot-workbuddy-plugin",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "The SaveSlot connector for WorkBuddy: the user's long-term record of spending, workouts, budgets, progress and anything else they track, shared by every agent they use.",
   "homepage": "https://github.com/fluxvita/saveslot-workbuddy-plugin#readme",
@@ -13,7 +13,7 @@
     "email": "support@saveslot.ai"
   },
   "license": "Apache-2.0",
-  "author": "FluxVita",
+  "author": "北京维塔流动科技有限公司",
   "type": "module",
   "engines": {
     "node": ">=24.22.1"
