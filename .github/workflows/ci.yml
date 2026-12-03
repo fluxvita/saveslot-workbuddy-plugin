@@ -79,6 +79,13 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: company name
+        # The certificate of incorporation writes FluxVita Corporation; business verification compares the two.
+        run: |
+          if git grep -nIoi 'fluxvita[ ]corp' | grep -v ':FluxVita Corp$'; then
+            echo "::error::Write the company as FluxVita Corporation (capital V), as on its certificate of incorporation."
+            exit 1
+          fi
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
