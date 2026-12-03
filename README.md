@@ -13,6 +13,7 @@ Once a user adds it in WorkBuddy and signs in to SaveSlot, WorkBuddy can:
 - answer from the user's own records ("how much did I spend on food this month?");
 - record what the user says they want kept ("lunch was 38 yuan, record it"), and say what it recorded;
 - correct or undo a record, with the earlier value kept in its history;
+- build a review or a plan on the user's records ("give me a weekly review of my training");
 - set up tables for something new the user wants to track, after showing them the draft.
 
 It does not record what the user only asks, supposes or chats about, and it cannot delete data.
@@ -27,12 +28,32 @@ It does not record what the user only asks, supposes or chats about, and it cann
 | `mcp.json` | The one MCP server: `https://api.saveslot.ai/mcp`, streamable HTTP |
 | `icon.svg` | The SaveSlot mark |
 | `skills/saveslot/SKILL.md` | When to read and record, what each tool does, the sign-in and the common errors |
+| `skills/start-tracking/SKILL.md` | Start a new kind of record: look for a table that fits, draft the tables and fields, create them once the user agrees |
+| `skills/progress-review/SKILL.md` | A review or plan built on the user's records, with the period's figures and the comparison; it only reads |
 
 ### Sign-in and permissions
 
 The user signs in on SaveSlot's own page in the browser; WorkBuddy never sees their password. The connector asks for three permissions: read records (`saveslot.read`), record and change them (`saveslot.write`), and create or change tables (`saveslot.schema`). It does not ask for the permission to delete. The user can untick any of them when signing in, and can see and revoke the connection on the Agents page at https://app.saveslot.ai.
 
-How SaveSlot handles data: https://saveslot.ai/privacy.
+## Example prompts
+
+- "How much did I spend on food this month, and how does that compare with last month?"
+- "Lunch was 38 yuan, record it."
+- "Yesterday's taxi fare was recorded wrongly, it was 46 yuan."
+- "Give me a weekly review of my training."
+- "I want to start tracking my runs."
+
+## What you need
+
+A SaveSlot account. Signing up is free, on the sign-in page that opens when the connector first connects, or at https://app.saveslot.ai.
+
+## Privacy, terms and support
+
+The connector is for users in mainland China, so it links SaveSlot's Chinese policies:
+
+- Privacy policy: https://saveslot.ai/cn/privacy/
+- Terms of service: https://saveslot.ai/cn/terms/
+- Support: support@saveslot.ai
 
 ## Develop
 

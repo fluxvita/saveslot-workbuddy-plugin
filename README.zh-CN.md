@@ -13,6 +13,7 @@
 - 按用户自己的记录回答（「我这个月吃饭一共花了多少钱？」）；
 - 记下用户要保存的内容（「午饭 38 块，记一下」），并说明记了什么；
 - 更正或撤销一条记录，原来的值保留在历史里；
+- 按用户的记录做回顾或计划（「给我做个这周训练的回顾」）；
 - 用户想跟踪新的事情时，先给出表结构草稿，用户同意后再建表。
 
 用户只是在问、在假设、在闲聊时，它不会写入；它也不能删除数据。
@@ -27,12 +28,30 @@
 | `mcp.json` | 唯一的 MCP 服务：`https://api.saveslot.ai/mcp`，streamable HTTP |
 | `icon.svg` | SaveSlot 的图标 |
 | `skills/saveslot/SKILL.md` | 什么时候读、什么时候记，每个工具做什么，授权和常见错误 |
+| `skills/start-tracking/SKILL.md` | 开始记一类新的事：先找放得下的表，放不下就起草表和字段，用户同意后再建 |
+| `skills/progress-review/SKILL.md` | 按用户的记录做回顾或计划，给出这个时间段的数字和对比；只读不写 |
 
 ### 授权和权限
 
 用户在浏览器里 SaveSlot 自己的页面上登录，WorkBuddy 不接触用户的密码。连接器申请三项权限：读取记录（`saveslot.read`）、写入和修改记录（`saveslot.write`）、新建和修改表结构（`saveslot.schema`）。它不申请删除权限。登录时用户可以去掉其中任何一项，也可以在 https://app.saveslot.ai 的「连接 AI Agent」页查看和撤销这个连接。
 
-SaveSlot 怎样处理数据：https://saveslot.ai/privacy 。
+## 示例提问
+
+- 「我这个月吃饭一共花了多少钱？比上个月多还是少？」
+- 「午饭 38 块，记一下。」
+- 「昨天那笔打车记错了，应该是 46 块。」
+- 「给我做个这周训练的回顾。」
+- 「我想开始记跑步。」
+
+## 需要什么账号
+
+一个 SaveSlot 账号。第一次连接时打开的登录页上可以免费注册，也可以在 https://app.saveslot.ai 注册。
+
+## 隐私、协议和支持
+
+- 隐私政策：https://saveslot.ai/cn/privacy/
+- 用户协议：https://saveslot.ai/cn/terms/
+- 支持：support@saveslot.ai
 
 ## 开发
 
