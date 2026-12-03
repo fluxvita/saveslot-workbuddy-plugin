@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- The publisher is 北京维塔流动科技有限公司, which runs SaveSlot in mainland China, in package.json, the skill's author, the READMEs and the license: products for users in China are published by the Chinese company.
+
 ## 0.2.0
 
 - A fact the user mentions that fits one of their tables is recorded without asking first, and the reply says in one line what was recorded, so they can have it changed or undone. In a group chat, a channel, a meeting or anywhere else people other than the user can read the replies, the skill uses SaveSlot only when the user asks for it there, and replies with only what they asked for.

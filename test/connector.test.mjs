@@ -78,6 +78,18 @@ test('the skill keeps the rules the cross-platform runs showed are needed', () =
   assert.match(text, /答案写在回复正文里/)
 })
 
+test('the publisher is the Chinese company everywhere it is named', () => {
+  const cn = '北京维塔流动科技有限公司'
+  const root = resolve(import.meta.dirname, '..')
+  assert.equal(JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).author, cn)
+  assert.equal(frontMatter(readFileSync(join(connector, 'skills/saveslot/SKILL.md'), 'utf8')).author, cn)
+  for (const file of ['LICENSE', 'README.md', 'README.zh-CN.md', 'connector/skills/saveslot/SKILL.md']) {
+    const text = readFileSync(join(root, file), 'utf8')
+    assert.match(text, new RegExp(cn), file)
+    assert.doesNotMatch(text, /FluxVita|Fluxvita Corporation/, file)
+  }
+})
+
 const cases = [
   ['a source that is not kebab-case', (c) => c.json('connector-meta.json', (m) => (m.source = 'Save_Slot')), /source is not kebab-case/],
   ['a description that is too long', (c) => c.json('connector-meta.json', (m) => (m.description_zh = '长'.repeat(101))), /description_zh is 101 characters/],
