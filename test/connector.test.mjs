@@ -142,3 +142,8 @@ for (const [name, change, expected] of cases) {
     assert.ok(problems.some((p) => expected.test(p)), `expected ${expected} among:\n${problems.join('\n')}`)
   })
 }
+
+test('the skill records nothing about a child under 14', () => {
+  const text = readFileSync(join(resolve(import.meta.dirname, '..'), 'connector/skills/saveslot/SKILL.md'), 'utf8')
+  assert.ok(text.includes('不满 14 周岁儿童的个人信息'), 'the under-14 rule is in the skill')
+})

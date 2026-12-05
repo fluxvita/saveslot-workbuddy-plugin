@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- The `saveslot` skill records nothing about a child under 14 (their body, health, school or schedule): SaveSlot's service in mainland China does not take children's personal information, and the skill says so instead of writing.
+
 ## 0.3.0
 
 - Two more skills, from the Claude plugin's and written in Chinese like the `saveslot` skill: `start-tracking` sets up a new kind of record (it looks for a table that already fits, drafts the fewest tables and fields in the user's words, creates them only once the user agrees, and records what they already said), and `progress-review` builds a review or a plan on the user's records (the period from their words, figures from `saveslot_sql` compared with the period before and their own budgets or targets, the days the records do not cover, and one to three suggestions tied to the numbers; it only reads).
