@@ -1,7 +1,7 @@
 ---
 name: start-tracking
 description: 在用户的 SaveSlot 里开始记一类新的事，比如开销、训练、体重、阅读、求职或项目任务。用户想开始跟踪或记录某类事、而现有的表都放不下，问 SaveSlot 能不能记这类事，或者 SaveSlot 还是空的、问从哪儿开始时使用。
-version: 0.3.0
+version: 0.3.1
 author: 北京维塔流动科技有限公司
 ---
 
