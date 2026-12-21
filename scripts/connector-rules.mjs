@@ -5,21 +5,44 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 
-/** The tools the SaveSlot server lists with the scopes this connector asks for. */
+/**
+ * The tools saveslot 0.5.1 lists on the hosted server (`https://api.saveslot.ai/mcp`) to a connection
+ * with the scopes this connector asks for, in the server's order. `deletion_apply` needs
+ * `saveslot.delete`; `channel_list` and `channel_tables` are listed where the deployment has data
+ * sources configured, as the hosted server has. The Artifact tools (`artifact_*`) need
+ * `saveslot.artifact` and are not live yet. `record_lookup` is not served by 0.5.1.
+ */
 export const TOOLS = [
-  'saveslot_catalog',
-  'saveslot_query',
-  'saveslot_sql',
-  'saveslot_history',
-  'saveslot_sources',
-  'saveslot_pending',
-  'saveslot_write',
-  'saveslot_resolve',
-  'saveslot_schema_draft',
+  'slot_list',
+  'slot_describe',
+  'slot_definition',
+  'record_read',
+  'record_sql',
+  'history_show',
+  'history_as_of',
+  'history_changes',
+  'source_find',
+  'source_get',
+  'pending_list',
+  'pending_show',
+  'deletion_preview',
+  'record_write',
+  'record_undo',
+  'record_upsert',
+  'pending_resolve',
+  'slot_create',
+  'slot_change',
+  'deletion_apply',
+  'skill_read',
+  'channel_list',
+  'channel_tables',
 ]
 
+/** Tools of 0.5.1 a skill need not name, each with the reason. Empty: every tool has a place. */
+export const NOT_IN_SKILLS = {}
+
 /** The scopes the SaveSlot server has. */
-export const SCOPES = ['saveslot.read', 'saveslot.write', 'saveslot.schema', 'saveslot.delete']
+export const SCOPES = ['saveslot.read', 'saveslot.write', 'saveslot.schema', 'saveslot.delete', 'saveslot.artifact']
 
 /** `server_auth` was added in WorkBuddy 4.24.0, as were `name_zh`, `name_en` and the examples. */
 export const MIN_WORKBUDDY = '4.24.0'

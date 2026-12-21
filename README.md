@@ -11,12 +11,16 @@ This repository holds the connector package that is submitted to the WorkBuddy o
 Once a user adds it in WorkBuddy and signs in to SaveSlot, WorkBuddy can:
 
 - answer from the user's own records ("how much did I spend on food this month?");
-- record what the user says they want kept ("lunch was 38 yuan, record it"), and say what it recorded;
-- correct or undo a record, with the earlier value kept in its history;
+- record what the user says that fits one of their tables ("lunch was 38 yuan, record it"), and say what it recorded;
+- correct or revoke a record, or undo a change, with the earlier value kept in its history;
+- say how a value came to be: who changed it, what it was, which of the user's words it rests on ("who changed this expense?");
+- list what waits for the user's decision (conflicts, changes awaiting confirmation) and resolve it as they decide;
 - build a review or a plan on the user's records ("give me a weekly review of my training");
-- set up tables for something new the user wants to track, after showing them the draft.
+- set up tables for something new the user asks to track, from SaveSlot's guides, then say which tables, fields and units it made;
+- bring in the apps and devices the user connected to SaveSlot as data sources (read-only linked tables), and point to the page to connect one that is not;
+- when the user wants SaveSlot to forget something they said, preview what would go and delete it once they agree (it can be cancelled for 24 hours).
 
-It does not record what the user only asks, supposes or chats about, and it cannot delete data.
+It does not record what the user only asks, supposes or chats about; it does not delete records in bulk, and records nothing about a child under 14. It needs saveslot 0.5 or later (`https://api.saveslot.ai/mcp` runs 0.5).
 
 ## The package
 
@@ -27,13 +31,13 @@ It does not record what the user only asks, supposes or chats about, and it cann
 | `connector-meta.json` | Name, descriptions and examples in Chinese and English, and the sign-in: OAuth held by WorkBuddy's cloud (`auth_mode: "server-side"`), with dynamic client registration (`auth_type: "mcp_oauth"`) |
 | `mcp.json` | The one MCP server: `https://api.saveslot.ai/mcp`, streamable HTTP |
 | `icon.svg` | The SaveSlot mark |
-| `skills/saveslot/SKILL.md` | When to read and record, what each tool does, the sign-in and the common errors |
-| `skills/start-tracking/SKILL.md` | Start a new kind of record: look for a table that fits, draft the tables and fields, create them once the user agrees |
+| `skills/saveslot/SKILL.md` | When to read, record, correct, undo and delete; history and sources; pending items; data sources; what each tool does, the sign-in and the common errors |
+| `skills/start-tracking/SKILL.md` | Start a new kind of record: look for a table that fits, otherwise create a slot from SaveSlot's guides, record the first entry and say what was set up |
 | `skills/progress-review/SKILL.md` | A review or plan built on the user's records, with the period's figures and the comparison; it only reads |
 
 ### Sign-in and permissions
 
-The user signs in on SaveSlot's own page in the browser; WorkBuddy never sees their password. The connector asks for three permissions: read records (`saveslot.read`), record and change them (`saveslot.write`), and create or change tables (`saveslot.schema`). It does not ask for the permission to delete. The user can untick any of them when signing in, and can see and revoke the connection on the Agents page at https://app.saveslot.ai.
+The user signs in on SaveSlot's own page in the browser; WorkBuddy never sees their password. The connector asks for four permissions: read records (`saveslot.read`, required), write records (`saveslot.write`), create slots and change their structure (`saveslot.schema`), and delete records (`saveslot.delete`, used only for a deletion the user has previewed and agreed to). The user can untick any but reading when signing in, and can see and revoke the connection on the My agents page at https://app.saveslot.ai.
 
 ## Example prompts
 
@@ -42,6 +46,7 @@ The user signs in on SaveSlot's own page in the browser; WorkBuddy never sees th
 - "Yesterday's taxi fare was recorded wrongly, it was 46 yuan."
 - "Give me a weekly review of my training."
 - "I want to start tracking my runs."
+- "Which data sources have I connected, and when did each last sync?"
 
 ## What you need
 
@@ -72,7 +77,7 @@ npm run pack         # dist/saveslot-workbuddy-plugin-<version>.zip
 ### Changing the package
 
 - Raise `version` in `connector/connector-meta.json`, `connector/skills/saveslot/SKILL.md` and `package.json` together, and add a line to `CHANGELOG.md`. The platform reviews every update again.
-- When the SaveSlot server gains or loses a tool, update the skill and `TOOLS` in `scripts/connector-rules.mjs` together.
+- When the SaveSlot server gains or loses a tool, update the skill and `TOOLS` in `scripts/connector-rules.mjs` together. The tests check that every tool a skill names is in `TOOLS`, and that every tool in `TOOLS` is named in a skill or listed in `NOT_IN_SKILLS` with the reason.
 - The skill says when the connector fits and leaves the choice to the model: it lists concrete situations, and has no wording that presses the model to call it or that speaks of other tools.
 
 ### Contributing
