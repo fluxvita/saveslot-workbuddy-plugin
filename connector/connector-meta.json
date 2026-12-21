@@ -2,24 +2,26 @@
   "name": "SaveSlot",
   "name_zh": "SaveSlot",
   "name_en": "SaveSlot",
-  "description": "查询、记录和更正你长期跟踪的数据：开销、预算、训练、体重、任务进度等。每条记录都带来源和历史，你接入的各个 Agent 读写同一份。需要 SaveSlot 账号，可免费注册。",
-  "description_zh": "查询、记录和更正你长期跟踪的数据：开销、预算、训练、体重、任务进度等。每条记录都带来源和历史，你接入的各个 Agent 读写同一份。需要 SaveSlot 账号，可免费注册。",
+  "description": "查询、记录和更正你长期跟踪的数据：开销、预算、训练、体重、任务进度等，也能接入已连接的应用和设备。每条记录带来源和历史，你接入的各个 Agent 读写同一份。需要 SaveSlot 账号，可免费注册。",
+  "description_zh": "查询、记录和更正你长期跟踪的数据：开销、预算、训练、体重、任务进度等，也能接入已连接的应用和设备。每条记录带来源和历史，你接入的各个 Agent 读写同一份。需要 SaveSlot 账号，可免费注册。",
   "description_en": "Record, look up and fix what you track: spending, workouts, tasks. Needs a free SaveSlot account.",
   "source": "saveslot",
   "type": "mcp",
   "auth_mode": "server-side",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "examples_zh": [
     "我这个月吃饭一共花了多少钱？",
     "午饭 38 块，记一下",
     "昨天那笔打车记错了，应该是 46 块",
-    "根据我最近四周的训练记录，排一份下周的训练计划"
+    "根据我最近四周的训练记录，排一份下周的训练计划",
+    "我连接了哪些数据源？上次同步是什么时候？"
   ],
   "examples_en": [
     "How much did I spend on food this month?",
     "Lunch was 38 yuan, record it",
     "Yesterday's taxi fare was recorded wrongly, it was 46 yuan",
-    "Plan next week's training from my last four weeks of workouts"
+    "Plan next week's training from my last four weeks of workouts",
+    "Which data sources have I connected, and when did each last sync?"
   ],
   "minWorkbuddyVersion": "4.24.0",
   "server_auth": {
@@ -27,7 +29,7 @@
     "data": {
       "mcp_oauth": {
         "server_url": "https://api.saveslot.ai/mcp",
-        "scopes": "saveslot.read saveslot.write saveslot.schema"
+        "scopes": "saveslot.read saveslot.write saveslot.schema saveslot.delete"
       }
     }
   }
